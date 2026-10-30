@@ -1,0 +1,6 @@
+CREATE TABLE wechat_identities(openid TEXT PRIMARY KEY,user_id TEXT UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE);
+ALTER TABLE users ADD COLUMN name_reviewed INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE albums ADD COLUMN title_reviewed INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE tags ADD COLUMN moderation TEXT NOT NULL DEFAULT 'legacy';
+CREATE TABLE media_reviews(tag_id TEXT PRIMARY KEY REFERENCES tags(id) ON DELETE CASCADE,trace_id TEXT UNIQUE,fetch_hash TEXT UNIQUE,expires INTEGER NOT NULL,started INTEGER NOT NULL);
+CREATE INDEX tags_moderation ON tags(user_id,moderation);

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="180" viewBox="0 0 160 180">
+ <g transform="rotate(-6 80 96)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M82 46V24l19-11" fill="none" stroke="#006837" stroke-width="6"/>
+ <path d="M42 57h76l-10 99q-.5 5-6 5H58q-5.5 0-6-5Z" fill="#006837" stroke="#FFFDFA" stroke-width="2"/>
+ <path d="M44 44h72q4 0 5 4l2 6H37l2-6q1-4 5-4Z" fill="#006837"/>
+ <text x="80" y="109" fill="#FFFFFF" text-anchor="middle" font-family="Arial,PingFang SC,sans-serif" font-weight="500" font-size="11" letter-spacing=".25">1點點</text>
+ </g></svg>

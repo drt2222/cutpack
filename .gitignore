@@ -1,0 +1,26 @@
+node_modules/
+dist/
+data/
+server/recognize
+*.log
+miniprogram/project.private.config.json
+.DS_Store
+.wrangler/
+.dev.vars*
+.env*
+
+# Local probes, caches and credentials
+cloudflare/ocr-probe.mjs
+cloudflare/wrangler.probe.jsonc
+__pycache__/
+.cache/
+.idea/
+.vscode/
+*.pyc
+*.sqlite
+*.sqlite3
+*.db
+*-wal
+*-shm
+*.pem
+*.key

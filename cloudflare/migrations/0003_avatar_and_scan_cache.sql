@@ -1,0 +1,5 @@
+CREATE TABLE avatars(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,data TEXT NOT NULL DEFAULT '' CHECK(length(data)<=100000),candidate TEXT NOT NULL DEFAULT '' CHECK(length(candidate)<=100000),moderation TEXT NOT NULL DEFAULT 'pending',trace_id TEXT UNIQUE,fetch_hash TEXT UNIQUE,expires INTEGER NOT NULL,started INTEGER NOT NULL,version TEXT NOT NULL DEFAULT '');
+CREATE TRIGGER avatar_add AFTER INSERT ON avatars BEGIN UPDATE storage SET bytes=bytes+length(NEW.data)+length(NEW.candidate) WHERE id=1; END;
+CREATE TRIGGER avatar_update AFTER UPDATE OF data,candidate ON avatars BEGIN UPDATE storage SET bytes=bytes+length(NEW.data)+length(NEW.candidate)-length(OLD.data)-length(OLD.candidate) WHERE id=1; END;
+CREATE TRIGGER avatar_remove AFTER DELETE ON avatars BEGIN UPDATE storage SET bytes=bytes-length(OLD.data)-length(OLD.candidate) WHERE id=1; END;
+CREATE TABLE scan_cache(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,photo_hash TEXT NOT NULL,result TEXT NOT NULL,expires INTEGER NOT NULL);
